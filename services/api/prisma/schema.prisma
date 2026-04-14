@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Driver {
+  id            Int      @id @default(autoincrement())
+  name          String
+  phone         String   @unique
+  licenseNo     String
+
+  panNumber     String?  @unique
+  aadhaarNumber String?  @unique
+  licenseExpiry DateTime?
+
+  isAvailable   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  assignments   Assignment[]
+  documents     DriverDocument[]
+
+  @@index([name])
+}
+
+model DriverDocument {
+  id         Int      @id @default(autoincrement())
+
+  driverId   Int
+  type       DocumentType
+  url        String
+  fileName   String?
+  mimeType   String?
+
+  uploadedAt DateTime @default(now())
+
+  driver     Driver   @relation(fields: [driverId], references: [id])
+
+  @@index([driverId])
+}
+
+enum DocumentType {
+  PAN
+  AADHAAR_FRONT
+  AADHAAR_BACK
+  LICENSE_FRONT
+}
+
+model Client {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  company   String?
+  createdAt DateTime @default(now())
+
+  duties    Duty[]
+}
+
+model Duty {
+  id          Int      @id @default(autoincrement())
+
+  date        DateTime
+  startTime   DateTime
+  endTime     DateTime?
+
+  status      DutyStatus @default(PENDING)
+
+  clientId    Int
+  client      Client @relation(fields: [clientId], references: [id])
+
+  assignments Assignment[]
+  logs        DutyLog[]
+
+  createdAt   DateTime @default(now())
+
+  @@index([date])
+  @@index([status])
+}
+
+model Assignment {
+  id         Int      @id @default(autoincrement())
+
+  dutyId     Int
+  driverId   Int
+
+  assignedAt DateTime @default(now())
+  relievedAt DateTime?
+
+  duty       Duty   @relation(fields: [dutyId], references: [id])
+  driver     Driver @relation(fields: [driverId], references: [id])
+
+  @@unique([dutyId, driverId])
+  @@index([driverId])
+  @@index([dutyId])
+}
+
+model DutyLog {
+  id        Int      @id @default(autoincrement())
+
+  dutyId    Int
+  action    DutyAction
+  note      String?
+
+  createdAt DateTime @default(now())
+
+  duty      Duty @relation(fields: [dutyId], references: [id])
+}
+
+enum DutyStatus {
+  PENDING
+  ASSIGNED
+  STARTED
+  COMPLETED
+  CANCELLED
+  BILLED
+}
+
+enum DutyAction {
+  CREATED
+  ASSIGNED
+  REASSIGNED
+  STARTED
+  COMPLETED
+  CANCELLED
+}
