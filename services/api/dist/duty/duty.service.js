@@ -16,12 +16,14 @@ let DutyService = class DutyService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    async createDuty(clientId, date, startTime) {
+    async createDuty(createDutyDto) {
+        const { clientId, date, startTime, endTime } = createDutyDto;
         const duty = await this.prisma.duty.create({
             data: {
                 clientId,
-                date,
-                startTime,
+                date: new Date(date),
+                startTime: new Date(startTime),
+                endTime: endTime ? new Date(endTime) : undefined,
                 status: 'PENDING',
             },
         });
@@ -33,7 +35,8 @@ let DutyService = class DutyService {
         });
         return duty;
     }
-    async assignDriver(dutyId, driverId) {
+    async assignDriver(dutyId, assignDriverDto) {
+        const { driverId } = assignDriverDto;
         const duty = await this.prisma.duty.findUnique({
             where: { id: dutyId },
         });

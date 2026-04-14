@@ -15,21 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DutyController = void 0;
 const common_1 = require("@nestjs/common");
 const duty_service_1 = require("./duty.service");
+const assign_driver_dto_1 = require("./dto/assign-driver.dto");
+const create_duty_dto_1 = require("./dto/create-duty.dto");
 let DutyController = class DutyController {
     constructor(dutyService) {
         this.dutyService = dutyService;
     }
-    create(body) {
-        return this.dutyService.createDuty(body.clientId, new Date(body.date), new Date(body.startTime));
+    create(createDutyDto) {
+        return this.dutyService.createDuty(createDutyDto);
     }
-    assign(id, body) {
-        return this.dutyService.assignDriver(Number(id), body.driverId);
+    assign(id, assignDriverDto) {
+        return this.dutyService.assignDriver(id, assignDriverDto);
     }
     start(id) {
-        return this.dutyService.startDuty(Number(id));
+        return this.dutyService.startDuty(id);
     }
     complete(id) {
-        return this.dutyService.completeDuty(Number(id));
+        return this.dutyService.completeDuty(id);
     }
 };
 exports.DutyController = DutyController;
@@ -37,29 +39,29 @@ __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_duty_dto_1.CreateDutyDto]),
     __metadata("design:returntype", void 0)
 ], DutyController.prototype, "create", null);
 __decorate([
     (0, common_1.Post)(':id/assign'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [Number, assign_driver_dto_1.AssignDriverDto]),
     __metadata("design:returntype", void 0)
 ], DutyController.prototype, "assign", null);
 __decorate([
     (0, common_1.Post)(':id/start'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], DutyController.prototype, "start", null);
 __decorate([
     (0, common_1.Post)(':id/complete'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], DutyController.prototype, "complete", null);
 exports.DutyController = DutyController = __decorate([

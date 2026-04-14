@@ -1,8 +1,9 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateDriverDto } from './dto/create-driver.dto';
 export declare class DriverService {
     private prisma;
     constructor(prisma: PrismaService);
-    create(): import(".prisma/client").Prisma.Prisma__DriverClient<{
+    create(createDriverDto: CreateDriverDto): import(".prisma/client").Prisma.Prisma__DriverClient<{
         name: string;
         phone: string;
         licenseNo: string;

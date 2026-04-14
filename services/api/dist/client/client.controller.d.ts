@@ -1,8 +1,9 @@
 import { ClientService } from './client.service';
+import { CreateClientDto } from './dto/create-client.dto';
 export declare class ClientController {
     private clientService;
     constructor(clientService: ClientService);
-    create(body: any): Promise<{
+    create(createClientDto: CreateClientDto): Promise<{
         name: string;
         phone: string;
         createdAt: Date;

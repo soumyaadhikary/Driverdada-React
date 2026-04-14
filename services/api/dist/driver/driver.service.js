@@ -16,12 +16,12 @@ let DriverService = class DriverService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    create() {
+    create(createDriverDto) {
+        const { licenseExpiry, ...driverData } = createDriverDto;
         return this.prisma.driver.create({
             data: {
-                name: 'Test Driver',
-                phone: '9999999999',
-                licenseNo: 'ABC123',
+                ...driverData,
+                licenseExpiry: licenseExpiry ? new Date(licenseExpiry) : undefined,
             },
         });
     }

@@ -15,12 +15,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ClientController = void 0;
 const common_1 = require("@nestjs/common");
 const client_service_1 = require("./client.service");
+const create_client_dto_1 = require("./dto/create-client.dto");
 let ClientController = class ClientController {
     constructor(clientService) {
         this.clientService = clientService;
     }
-    create(body) {
-        return this.clientService.create(body);
+    create(createClientDto) {
+        return this.clientService.create(createClientDto);
     }
     findAll() {
         return this.clientService.findAll();
@@ -31,7 +32,7 @@ __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_client_dto_1.CreateClientDto]),
     __metadata("design:returntype", void 0)
 ], ClientController.prototype, "create", null);
 __decorate([

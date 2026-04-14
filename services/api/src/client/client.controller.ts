@@ -1,13 +1,14 @@
 import { Controller, Post, Get, Body } from '@nestjs/common';
 import { ClientService } from './client.service';
+import { CreateClientDto } from './dto/create-client.dto';
 
 @Controller('clients')
 export class ClientController {
   constructor(private clientService: ClientService) {}
 
   @Post()
-  create(@Body() body: any) {
-    return this.clientService.create(body);
+  create(@Body() createClientDto: CreateClientDto) {
+    return this.clientService.create(createClientDto);
   }
 
   @Get()

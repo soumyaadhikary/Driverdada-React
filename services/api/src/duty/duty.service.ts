@@ -1,17 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { AssignDriverDto } from './dto/assign-driver.dto';
+import { CreateDutyDto } from './dto/create-duty.dto';
 
 @Injectable()
 export class DutyService {
   constructor(private prisma: PrismaService) {}
 
   // 🟢 CREATE DUTY
-  async createDuty(clientId: number, date: Date, startTime: Date) {
+  async createDuty(createDutyDto: CreateDutyDto) {
+    const { clientId, date, startTime, endTime } = createDutyDto;
+
     const duty = await this.prisma.duty.create({
       data: {
         clientId,
-        date,
-        startTime,
+        date: new Date(date),
+        startTime: new Date(startTime),
+        endTime: endTime ? new Date(endTime) : undefined,
         status: 'PENDING',
       },
     });
@@ -27,7 +32,9 @@ export class DutyService {
   }
 
   // 🚗 ASSIGN DRIVER
-  async assignDriver(dutyId: number, driverId: number) {
+  async assignDriver(dutyId: number, assignDriverDto: AssignDriverDto) {
+    const { driverId } = assignDriverDto;
+
     const duty = await this.prisma.duty.findUnique({
       where: { id: dutyId },
     });

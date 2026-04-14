@@ -16,9 +16,13 @@ let ClientService = class ClientService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    async create(data) {
+    async create(createClientDto) {
+        const { company, ...clientData } = createClientDto;
         return this.prisma.client.create({
-            data,
+            data: {
+                ...clientData,
+                company: company || undefined,
+            },
         });
     }
     async findAll() {

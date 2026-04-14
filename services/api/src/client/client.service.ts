@@ -1,13 +1,19 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateClientDto } from './dto/create-client.dto';
 
 @Injectable()
 export class ClientService {
   constructor(private prisma: PrismaService) {}
 
-  async create(data: { name: string; phone: string; company?: string }) {
+  async create(createClientDto: CreateClientDto) {
+    const { company, ...clientData } = createClientDto;
+
     return this.prisma.client.create({
-      data,
+      data: {
+        ...clientData,
+        company: company || undefined,
+      },
     });
   }
 

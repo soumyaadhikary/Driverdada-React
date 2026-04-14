@@ -1,12 +1,9 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateClientDto } from './dto/create-client.dto';
 export declare class ClientService {
     private prisma;
     constructor(prisma: PrismaService);
-    create(data: {
-        name: string;
-        phone: string;
-        company?: string;
-    }): Promise<{
+    create(createClientDto: CreateClientDto): Promise<{
         name: string;
         phone: string;
         createdAt: Date;

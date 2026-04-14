@@ -1,16 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateDriverDto } from './dto/create-driver.dto';
 
 @Injectable()
 export class DriverService {
   constructor(private prisma: PrismaService) {}
 
-  create() {
+  create(createDriverDto: CreateDriverDto) {
+    const { licenseExpiry, ...driverData } = createDriverDto;
+
     return this.prisma.driver.create({
       data: {
-        name: 'Test Driver',
-        phone: '9999999999',
-        licenseNo: 'ABC123',
+        ...driverData,
+        licenseExpiry: licenseExpiry ? new Date(licenseExpiry) : undefined,
       },
     });
   }
